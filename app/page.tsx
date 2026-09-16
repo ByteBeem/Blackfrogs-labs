@@ -38,6 +38,9 @@ const CATEGORY_ICONS: Record<string, React.ElementType> = {
   "Repair Kits": Wrench,
 };
 
+const STORE_LAT = -25.087737; 
+const STORE_LNG = 30.416009;
+
 const TESTIMONIALS = [
   {
     name: "Naledi M.",
@@ -330,6 +333,65 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* FIND OUR STORE */}
+<section className="max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-24">
+  <div className="flex items-end justify-between mb-10">
+    <div>
+      <span className="text-xs font-bold uppercase tracking-widest text-gray-400">
+        Visit Us
+      </span>
+      <h2 className="font-display text-3xl md:text-4xl font-bold mt-2">
+        Find Our Store
+      </h2>
+    </div>
+  </div>
+
+  <div className="grid lg:grid-cols-3 gap-6 items-stretch">
+    {/* Map embed */}
+    <div className="lg:col-span-2 rounded-3xl overflow-hidden border border-gray-200 h-[360px] md:h-[420px]">
+      <iframe
+        title="Store location"
+        src={`https://www.google.com/maps?q=${STORE_LAT},${STORE_LNG}&z=16&output=embed`}
+        width="100%"
+        height="100%"
+        style={{ border: 0 }}
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+      />
+    </div>
+
+    {/* Store details card */}
+    <div className="bg-black text-white rounded-3xl p-8 flex flex-col justify-between">
+      <div>
+        <h3 className="font-display text-xl font-bold mb-4">Store Details</h3>
+        <ul className="space-y-4 text-sm text-gray-300">
+          <li>
+            <p className="font-bold text-white">Address</p>
+            <p>1123 Lydenburg, Mpumalanga</p>
+          </li>
+          <li>
+            <p className="font-bold text-white">Hours</p>
+            <p>Mon–Fri: 9am – 6pm</p>
+            <p>Sat: 9am – 2pm</p>
+          </li>
+          <li>
+            <p className="font-bold text-white">Phone</p>
+            <p>+27 66 374 3513</p>
+          </li>
+        </ul>
+      </div>
+      <a
+        href={`https://www.google.com/maps/dir/?api=1&destination=${STORE_LAT},${STORE_LNG}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-8 inline-flex items-center justify-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-full hover:bg-gray-200 transition-colors"
+      >
+        Get Directions <ArrowRight size={16} />
+      </a>
+    </div>
+  </div>
+</section>
 
       {/* NEWSLETTER CTA */}
       <section className="max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-20 text-center">
