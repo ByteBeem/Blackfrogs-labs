@@ -208,7 +208,7 @@ export default function CheckoutPage() {
                 {[
                   { id: "card", label: "Card", icon: CreditCard },
                   { id: "eft", label: "Instant EFT", icon: Wallet },
-                  { id: "cod", label: "Cash on Delivery", icon: Banknote },
+                  { id: "cod", label: "Cash on Collection", icon: Banknote },
                 ].map(({ id, label, icon: Icon }) => (
                   <button
                     type="button"
