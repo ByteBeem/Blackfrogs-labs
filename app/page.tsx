@@ -29,6 +29,8 @@ import { ProductCard } from "../components/ProductCard";
 import { ProductVisual } from "../components/ProductVisual";
 import { StarRating } from "../components/StarRating";
 
+import AiChat from "@/components/AIChat";
+
 const CATEGORY_ICONS: Record<string, React.ElementType> = {
   Chargers: Zap,
   Cables: Cable,
@@ -408,6 +410,8 @@ export default function Home() {
           Create a Free Account <ArrowRight size={17} />
         </Link>
       </section>
+
+      <AiChat />
     </div>
   );
 }
