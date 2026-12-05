@@ -36,7 +36,7 @@ function ShopContent() {
   const [query, setQuery] = useState(searchParams.get("q") || "");
   const [sortBy, setSortBy] = useState("featured");
   const [showFilters, setShowFilters] = useState(false);
-  const [maxPrice, setMaxPrice] = useState(2000);
+  const [maxPrice, setMaxPrice] = useState(200000);
 
   const [categories, setCategories] = useState<string[]>([]);
   const [products, setProducts] = useState<ApiProductListItem[]>([]);

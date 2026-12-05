@@ -404,7 +404,7 @@ export default function Home() {
           Join our list for new arrivals, restock alerts, and subscriber-only pricing.
         </p>
         <Link
-          href="/signup"
+          href="/login"
           className="inline-flex items-center gap-2 bg-black text-white font-bold px-7 py-3.5 rounded-full hover:bg-gray-800 transition-all hover:scale-[1.03]"
         >
           Create a Free Account <ArrowRight size={17} />

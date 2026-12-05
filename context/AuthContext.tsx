@@ -92,7 +92,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const restoreSession = async () => {
       // No way to check for a token client-side anymore (it's httpOnly),
       // so we just ask the API — it'll 401 if there's no valid cookie.
-      const res = await apiFetch("/api/auth/me");
+      const res = await apiFetch("/api/v1/auth/me");
       if (res.ok && res.data) {
         setUser(toPublicUser(res.data));
       } else {
@@ -138,7 +138,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logIn: AuthContextValue["logIn"] = async (email, password) => {
     const normalizedEmail = email.trim().toLowerCase();
 
-    const res = await apiFetch("/api/auth/login", {
+    const res = await apiFetch("/api/v1/auth/login", {
       method: "POST",
       body: JSON.stringify({ email: normalizedEmail, password }),
     });
@@ -155,7 +155,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Wait for this to actually complete before clearing local state —
     // this is what deletes the httpOnly cookie server-side, which is the
     // only place it can be deleted from since JS can't touch it.
-    await apiFetch("/api/auth/logout", { method: "POST" });
+    await apiFetch("/api/v1/auth/logout", { method: "POST" });
     setUser(null);
   };
 

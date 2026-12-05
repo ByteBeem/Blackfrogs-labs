@@ -21,6 +21,18 @@ npm run build
 npm run start
 ```
 
+PayPal Card Fields require server-side credentials in `.env.local`:
+
+```env
+PAYPAL_CLIENT_ID=your_paypal_client_id
+PAYPAL_CLIENT_SECRET=your_paypal_client_secret
+PAYPAL_ENVIRONMENT=sandbox
+```
+
+Keep `PAYPAL_CLIENT_SECRET` server-side; never add the `NEXT_PUBLIC_` prefix.
+The environment defaults to sandbox. Use matching live credentials and set
+`PAYPAL_ENVIRONMENT=production` when configuring production.
+
 ## What's Included
 
 - **Storefront** — `/shop` with search, category filters, price filter and
@@ -52,9 +64,10 @@ browser rather than against a real backend:
 - **Cart, wishlist and orders** (`context/CartContext.tsx`,
   `lib/orders.ts`) also persist to `localStorage`. Wire these up to a real
   database and order-management system for production use.
-- **Checkout payment** is simulated — no card details are transmitted
-  anywhere. Integrate a real payment gateway (e.g. PayFast, Yoco, Stripe,
-  Paystack) before accepting real orders.
+- **Checkout payment** is not fully integrated. PayPal-hosted Card Fields send
+  card details directly to PayPal, but this demo does not create a PayPal order
+  or submit/capture a payment. Complete the server-side order and payment flow
+  before accepting real orders.
 - **Product images** are drawn as monochrome icon graphics
   (`components/ProductVisual.tsx`) rather than photographs, so the store
   works without needing any image assets. Swap in real product photography

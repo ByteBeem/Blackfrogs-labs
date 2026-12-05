@@ -21,8 +21,6 @@ const NAV_LINKS = [
   { label: "Shop", href: "/shop" },
   { label: "Repair Services", href: "/services" },
   { label: "Track Repair", href: "/track-repair" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
 ];
 
 export default function Header() {
@@ -170,7 +168,7 @@ export default function Header() {
                       Log In
                     </Link>
                     <Link
-                      href="/signup"
+                      href="/login"
                       className="text-center text-sm font-bold border border-black rounded-full py-2 hover:bg-gray-50 transition-colors"
                     >
                       Create Account
@@ -258,7 +256,7 @@ export default function Header() {
               <Link href="/login" className="flex-1 text-center text-sm font-bold bg-black text-white rounded-full py-2.5">
                 Log In
               </Link>
-              <Link href="/signup" className="flex-1 text-center text-sm font-bold border border-black rounded-full py-2.5">
+              <Link href="/login" className="flex-1 text-center text-sm font-bold border border-black rounded-full py-2.5">
                 Sign Up
               </Link>
             </div>

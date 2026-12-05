@@ -12,9 +12,9 @@ import { Product } from "../lib/types";
 
 const CART_KEY = "bfl_cart_v2";
 const WISHLIST_KEY = "bfl_wishlist_v1";
-const FREE_SHIPPING_THRESHOLD = 1000;
-const SHIPPING_FEE = 85;
-const TAX_RATE = 0.15;
+const FREE_SHIPPING_THRESHOLD = 500;
+const SHIPPING_FEE = 55;
+const TAX_RATE = 0.00;
 
 export interface CartLine {
   productId: string;
